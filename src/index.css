@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0B1120;
+    --surface: #111827;
+    --card: #1E293B;
+    --border: #2D3748;
+    --primary: #F59E0B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0B1120;
+    color: #F1F5F9;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track { background: #111827; }
+  ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-primary text-brand-bg font-semibold px-4 py-2 rounded-[8px] hover:bg-brand-primary-dark transition-all duration-200 text-sm;
+  }
+  .btn-secondary {
+    @apply bg-brand-card border border-brand-border text-slate-200 font-medium px-4 py-2 rounded-[8px] hover:bg-slate-700 transition-all duration-200 text-sm;
+  }
+  .btn-ghost {
+    @apply text-slate-400 font-medium px-3 py-2 rounded-[8px] hover:bg-brand-card hover:text-slate-200 transition-all duration-200 text-sm;
+  }
+  .card {
+    @apply bg-brand-card border border-brand-border rounded-[12px] shadow-card;
+  }
+  .input {
+    @apply bg-brand-surface border border-brand-border text-slate-200 rounded-[8px] px-3 py-2 text-sm outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/30 transition-all placeholder:text-slate-600 w-full;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-[8px] text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-all duration-150 text-sm font-medium cursor-pointer;
+  }
+  .sidebar-item-active {
+    @apply sidebar-item text-brand-primary bg-brand-primary/10 hover:bg-brand-primary/15 hover:text-brand-primary;
+  }
+}
